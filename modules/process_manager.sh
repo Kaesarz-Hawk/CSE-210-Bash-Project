@@ -27,12 +27,12 @@ proc_identity() {
     local line tmp rest k v
     local -a f
     [[ -r /proc/$1/stat ]] || return 1
-    IFS= read -r line < "/proc/$1/stat" 2>/dev/null || return 1
+    { IFS= read -r line < "/proc/$1/stat"; } 2>/dev/null || return 1
     tmp=${line#*\(}; ID_COMM=${tmp%\)*}; rest=${line##*\) }
     read -ra f <<< "$rest"
     ID_START=${f[19]:-}
     ID_UID=0
-    while read -r k v _; do [[ $k == Uid: ]] && { ID_UID=$v; break; }; done < "/proc/$1/status" 2>/dev/null
+    { while read -r k v _; do [[ $k == Uid: ]] && { ID_UID=$v; break; }; done < "/proc/$1/status"; } 2>/dev/null
     [[ -n $ID_START ]]
 }
 

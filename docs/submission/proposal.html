@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SENTINEL-X Project Proposal</title><style>
+@page{size:A4;margin:20mm 18mm 20mm 18mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 "Liberation Serif","DejaVu Serif",serif;color:#111;margin:0}
+h1{font:700 16pt "Liberation Sans",sans-serif;color:#0b3d6e;border-bottom:2px solid #0b3d6e;padding-bottom:3px;margin:22px 0 10px;page-break-after:avoid}
+h2{font:700 12pt "Liberation Sans",sans-serif;color:#0b3d6e;margin:14px 0 6px;page-break-after:avoid}
+p{margin:5px 0;text-align:justify}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#0b3d6e;color:#fff;font-family:"Liberation Sans",sans-serif;text-align:left}
+th,td{border:1px solid #888;padding:4px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#f3f6fa}
+code,pre{font-family:"DejaVu Sans Mono",monospace}
+code{font-size:9pt;background:#eef1f5;padding:0 2px}
+pre{background:#f4f6f8;border:1px solid #cfd6de;border-left:4px solid #0b3d6e;padding:6px 8px;font-size:7.8pt;line-height:1.35;white-space:pre-wrap;page-break-inside:avoid;margin:6px 0}
+figure{margin:10px 0;text-align:center;page-break-inside:avoid}
+figure img{width:100%;max-height:112mm;object-fit:contain;border:1px solid #bbb}
+figure img.narrow{width:60%}
+figcaption{font:italic 9pt "Liberation Sans",sans-serif;color:#444;margin-top:3px}
+ul,ol{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}
+.center{text-align:center}.pb{page-break-before:always}
+.ok{color:#117a2f;font-weight:700}
+body{font-size:9.8pt;line-height:1.38}h1{margin:14px 0 6px}table{font-size:9pt}th,td{padding:3px 5px}</style></head><body><div class="center"><img src="file:///home/claude/SENTINEL-X/docs/submission/bubt-logo.png" style="height:90px"><div style="font:700 15pt 'Liberation Sans';margin-top:6px">Bangladesh University of Business &amp; Technology (BUBT)</div>
+<div style="font:11pt 'Liberation Sans'">Department of Computer Science &amp; Engineering</div></div>
+<div class="center" style="margin-top:10px"><div style="font:700 20pt 'Liberation Sans';color:#0b3d6e">PROJECT PROPOSAL</div>
+<div style="font:700 14pt 'Liberation Sans'">SENTINEL-X: Linux System Intelligence &amp; Security Monitor (Bash)</div>
+<div>CSE 210 – Operating Systems Lab · B.Sc. in CSE · Intake 55 · Section 07</div></div>
+
+<h1>1. Project Title</h1>
+<p><b>SENTINEL-X – A Menu-Driven Linux System Monitor and Suspicious-Activity Detector written entirely in Bash.</b></p>
+
+<h1>2. Team Members and Student IDs</h1>
+<table><tr><th>#</th><th>Name</th><th>Student ID</th><th>Role</th></tr><tr><td>1</td><td>Kawsar Hoque</td><td>20255103270</td><td>Team Leader</td></tr><tr><td>2</td><td>Sohan Talukder</td><td>20255103246</td><td>Member</td></tr><tr><td>3</td><td>Md. Al Amin Rifat</td><td>20261103249</td><td>Member</td></tr><tr><td>4</td><td>Resalat</td><td>20255103278</td><td>Member</td></tr></table>
+<p><b>Submitted to:</b> Sumit Alam Khan, Lecturer, Department of CSE, BUBT &nbsp;|&nbsp; <b>Date:</b> 18 December 2026 &nbsp;|&nbsp; <b>GitHub:</b> https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project</p>
+
+<h1>3. Problem Statement and Objectives</h1>
+<h2>Problem statement</h2>
+<p>System information on Linux is spread across many commands (<code>top</code>, <code>ps</code>, <code>df</code>, <code>free</code>, <code>ss</code>, log files). A student or administrator must run and interpret them one by one, and unusual behaviour – an unexpected listening port, a process consuming the CPU, a remote host probing many ports – is easy to miss because the user does not know what “normal” looks like. Existing tools are either too low-level or heavy, and they do not explain <i>why</i> something is suspicious.</p>
+<h2>Objectives</h2>
+<ol>
+<li>Build one user-friendly, full-screen terminal application in pure Bash that shows complete system specifications and live resource usage.</li>
+<li>Record a <b>baseline</b> of normal behaviour (ports, processes, hosts) and detect deviations with transparent, rule-based checks (ports, IP addresses, CPU abuse, port scans).</li>
+<li>Mark and explain suspicious activity with severity, evidence and recommendations, and let the user acknowledge, resolve or allow-list each alert.</li>
+<li>Provide safe process management, disk and log analysis, a health score and exportable TXT/CSV/HTML reports.</li>
+<li>Apply Operating-System concepts (processes, <code>/proc</code>, signals, memory, file systems, sockets) and good Bash engineering (modular design, validation, error handling, automated tests).</li>
+</ol>
+
+<h1>4. Main Features</h1>
+<table><tr><th>Module</th><th>Description</th></tr>
+<tr><td>Live Dashboard</td><td>CPU, RAM, swap, disk gauges; per-core bars; trends; network rate; top processes; security summary.</td></tr>
+<tr><td>Hardware &amp; OS</td><td>Distribution, kernel, CPU model/cores, memory, disks, uptime, WSL/native detection.</td></tr>
+<tr><td>Process Manager</td><td>Sort/search/inspect processes; safe terminate with confirmation and protected-PID rules.</td></tr>
+<tr><td>Network Monitor</td><td>Interfaces, routes, TCP/UDP sockets with PID, listening ports, remote hosts, live traffic.</td></tr>
+<tr><td>Security Center + Alert Center</td><td>10 detection rules (SEC-001…010), baseline, allow-list, live monitor, alert life-cycle (NEW/ACK/RESOLVED).</td></tr>
+<tr><td>Disk &amp; Log Analyzer</td><td>Usage with warnings, largest files/folders, errors/warnings/failed services.</td></tr>
+<tr><td>History, Health, Reports</td><td>Performance charts, 0–100 health score, TXT/CSV/HTML report generation.</td></tr>
+<tr><td>Administration</td><td>Validated settings, dependency check, cleanup; CLI mode (<code>--snapshot --scan --report</code>).</td></tr></table>
+
+<h1>5. How Bash Will Be Used</h1>
+<ul>
+<li><b>Data collection:</b> reading <code>/proc</code> (stat, meminfo, loadavg, uptime, net/tcp, per-PID files) directly with <code>read</code>, <code>mapfile</code>, parameter expansion and <code>awk</code> (hex → IP/port decoding).</li>
+<li><b>Language features:</b> functions, indexed and associative arrays, <code>[[ ]]</code> with regular expressions, <code>case</code>, loops, here-documents/strings, process substitution, <code>printf -v</code>.</li>
+<li><b>Text-UI:</b> ANSI escape sequences, alternate screen, cursor positioning, keyboard input with <code>read -rsn</code>.</li>
+<li><b>Robustness:</b> <code>trap</code> handlers (INT, TERM, HUP, EXIT, WINCH), input validation, exit codes, <code>flock</code>, atomic writes with <code>mktemp</code> + <code>mv</code>.</li>
+<li><b>Standard tools:</b> <code>awk</code>, <code>sed</code>, <code>grep</code>, <code>sort</code>, <code>df</code>, <code>ps</code>, <code>find</code>, <code>date</code>, <code>kill</code>.</li>
+<li><b>Structure:</b> layered modules – <code>core/</code>, <code>ui/</code>, <code>modules/</code>, <code>storage/</code>, <code>tests/</code>, <code>config/</code> – loaded by <code>main.sh</code>.</li></ul>
+
+<h1>6. Initial Distribution of Responsibilities</h1>
+<table><tr><th>Member</th><th>Name / ID</th><th>Planned responsibility</th></tr>
+<tr><td>1 (Leader)</td><td>Kawsar Hoque – 20255103270</td><td>Architecture, <code>main.sh</code>, core library, UI renderer, dashboard, integration, installer, GitHub repository management.</td></tr>
+<tr><td>2</td><td>Sohan Talukder – 20255103246</td><td>Hardware &amp; OS module, Process Manager (safe kill), Disk Analyzer.</td></tr>
+<tr><td>3</td><td>Md. Al Amin Rifat – 20261103249</td><td>Network Monitor, <code>/proc/net</code> parser, baseline manager, detection rules.</td></tr>
+<tr><td>4</td><td>Resalat – 20255103278</td><td>Log Analyzer, Alert Center, Performance History, Health score, Report Generator, test suite.</td></tr></table>
+
+<h1>7. Tentative Timeline</h1>
+<table><tr><th>Week</th><th>Milestone</th></tr>
+<tr><td>1</td><td>Design, repository, core library and UI framework.</td></tr>
+<tr><td>2</td><td>Hardware, process, disk and network modules.</td></tr>
+<tr><td>3</td><td>Detection engine, baseline, alert centre, history, health, reports.</td></tr>
+<tr><td>4</td><td>Testing, documentation, screenshots, final report and demonstration.</td></tr></table>
+</body></html>

@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SENTINEL-X Project Report</title><style>
+@page{size:A4;margin:20mm 18mm 20mm 18mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.5 "Liberation Serif","DejaVu Serif",serif;color:#111;margin:0}
+h1{font:700 16pt "Liberation Sans",sans-serif;color:#0b3d6e;border-bottom:2px solid #0b3d6e;padding-bottom:3px;margin:22px 0 10px;page-break-after:avoid}
+h2{font:700 12pt "Liberation Sans",sans-serif;color:#0b3d6e;margin:14px 0 6px;page-break-after:avoid}
+p{margin:5px 0;text-align:justify}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#0b3d6e;color:#fff;font-family:"Liberation Sans",sans-serif;text-align:left}
+th,td{border:1px solid #888;padding:4px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#f3f6fa}
+code,pre{font-family:"DejaVu Sans Mono",monospace}
+code{font-size:9pt;background:#eef1f5;padding:0 2px}
+pre{background:#f4f6f8;border:1px solid #cfd6de;border-left:4px solid #0b3d6e;padding:6px 8px;font-size:7.8pt;line-height:1.35;white-space:pre-wrap;page-break-inside:avoid;margin:6px 0}
+figure{margin:10px 0;text-align:center;page-break-inside:avoid}
+figure img{width:100%;max-height:112mm;object-fit:contain;border:1px solid #bbb}
+figure img.narrow{width:60%}
+figcaption{font:italic 9pt "Liberation Sans",sans-serif;color:#444;margin-top:3px}
+ul,ol{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}
+.center{text-align:center}.pb{page-break-before:always}
+.ok{color:#117a2f;font-weight:700}
+</style></head><body><div class="center" style="padding-top:10mm">
+<img src="file:///home/claude/SENTINEL-X/docs/submission/bubt-logo.png" style="height:120px">
+<div style="font:700 17pt 'Liberation Sans';margin-top:10px">Bangladesh University of Business &amp; Technology</div>
+<div style="font:12pt 'Liberation Sans'">Department of Computer Science &amp; Engineering</div>
+<div style="height:28px"></div>
+<div style="font:700 13pt 'Liberation Sans';letter-spacing:2px;color:#555">PROJECT REPORT</div>
+<div style="font:700 30pt 'Liberation Sans';color:#0b3d6e;margin:6px 0">SENTINEL-X</div>
+<div style="font:700 14pt 'Liberation Sans'">Linux System Intelligence &amp; Security Monitor<br>built in Bash</div>
+<div style="height:18px"></div>
+<div style="font:12pt 'Liberation Sans'"><b>Course:</b> CSE 210 – Operating Systems Lab<br><b>Program:</b> B.Sc. in Computer Science &amp; Engineering · <b>Intake:</b> 55 · <b>Section:</b> 07</div>
+</div>
+<table style="width:150mm;margin:18px auto"><tr><th>#</th><th>Team member</th><th>Student ID</th><th>Role</th></tr><tr><td>1</td><td>Kawsar Hoque</td><td>20255103270</td><td>Team Leader</td></tr><tr><td>2</td><td>Sohan Talukder</td><td>20255103246</td><td>Member</td></tr><tr><td>3</td><td>Md. Al Amin Rifat</td><td>20261103249</td><td>Member</td></tr><tr><td>4</td><td>Resalat</td><td>20255103278</td><td>Member</td></tr></table>
+<div class="center" style="margin-top:14px;font:11.5pt 'Liberation Sans'">
+<b>Submitted to</b><br>Sumit Alam Khan<br>Lecturer, Department of CSE<br>Bangladesh University of Business &amp; Technology (BUBT)<br><br>
+<b>Date of submission:</b> 18 December 2026<br><b>GitHub:</b> https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project</div>
+<div class="pb"></div><h1 style="margin-top:0">Table of Contents</h1><ol style="line-height:1.9">
+<li>Title Page</li><li>Introduction</li><li>Project Features</li><li>Implementation Details</li><li>Screenshots of Execution</li>
+<li>Testing</li><li>GitHub Repository</li><li>Individual Contributions</li><li>Challenges and Limitations</li><li>Conclusion</li></ol><h1>2. Introduction</h1>
+<h2>2.1 Background</h2>
+<p>An operating system exposes its internal state through processes, memory, file systems and network sockets. On Linux this state is available as plain text under the <code>/proc</code> pseudo-file-system, and Bash is the natural language for gluing it together. Administrators normally inspect it with a collection of separate tools (<code>top, ps, free, df, ss, journalctl</code>). Detecting abnormal behaviour additionally requires knowing what “normal” looks like for the machine.</p>
+<h2>2.2 Problem Statement</h2>
+<p>There is no single, friendly, dependency-free tool that lets a student on a plain Ubuntu/WSL installation (a) see complete system specifications and live usage in one place and (b) automatically notice and explain suspicious activity such as unexpected listening ports, unusual remote IP addresses, runaway processes or port scans.</p>
+<h2>2.3 Objectives</h2>
+<ul><li>Develop a modular, menu-driven, colourful terminal application written in pure Bash 4+.</li>
+<li>Show hardware/OS specifications, processes, disks, network sockets, logs and history.</li>
+<li>Learn a baseline and mark deviations with explainable rules (SEC-001…SEC-010), severity and evidence.</li>
+<li>Provide safe actions (confirmed process termination), alert management and TXT/CSV/HTML reports.</li>
+<li>Demonstrate Bash concepts, validation and error handling, and prove correctness with automated tests (232 assertions).</li></ul>
+<h1>3. Project Features</h1>
+<table><tr><th>#</th><th>Feature</th><th>Details</th></tr>
+<tr><td>1</td><td>Live Dashboard</td><td>CPU/RAM/swap/disk gauges, per-core bars, sparkline trends, network rate, top processes, security summary; auto-refresh and auto-scan.</td></tr>
+<tr><td>2</td><td>Hardware &amp; OS</td><td>Distribution, kernel, CPU model and cores, memory, mounted filesystems, uptime, native-Linux vs WSL detection.</td></tr>
+<tr><td>3</td><td>Process Manager</td><td>Sorted/searchable process table, detail view (PID, PPID, user, state, memory, command), safe SIGTERM/SIGKILL with confirmation.</td></tr>
+<tr><td>4</td><td>Network Monitor</td><td>Interfaces and routes, active TCP connections, listening ports with owning PID/process, UDP sockets, remote-host summary, live traffic, filter, suspicious-activity check.</td></tr>
+<tr><td>5</td><td>Security Center</td><td>10 detection rules, baseline view/rebuild, allow-list, live monitor, rule viewer.</td></tr>
+<tr><td>6</td><td>Alert Center</td><td>Filter by status/severity, search, detail with evidence, Acknowledge / Resolve / Whitelist / Unresolve / Purge; de-duplication with occurrence counter.</td></tr>
+<tr><td>7</td><td>Disk Analyzer</td><td>Usage per filesystem with warning above 85 %, largest files and folders.</td></tr>
+<tr><td>8</td><td>Log Analyzer</td><td>Error/warning summary, failed services, authentication failures (when logs are readable).</td></tr>
+<tr><td>9</td><td>Performance History</td><td>CSV-backed history with text charts and statistics.</td></tr>
+<tr><td>10</td><td>System Health</td><td>0–100 score: CPU 20, RAM 25, Storage 20, Swap 10, Services 15, Security 10, with breakdown.</td></tr>
+<tr><td>11</td><td>Report Generator</td><td>Full/hardware/process/network/security/performance/health/disk/logs reports as TXT, CSV (RFC 4180) or self-contained HTML.</td></tr>
+<tr><td>12</td><td>Administration &amp; CLI</td><td>Validated settings editor, dependency check, cleanup; <code>--snapshot --scan --report --collect --check</code>.</td></tr></table>
+<h2>Detection rules</h2>
+<table><tr><th>ID</th><th>Severity</th><th>Condition</th></tr>
+<tr><td>SEC-001</td><td>MEDIUM</td><td>New listening port not in the baseline</td></tr>
+<tr><td>SEC-002</td><td>MEDIUM</td><td>Process above CPU/RAM threshold for consecutive samples</td></tr>
+<tr><td>SEC-003</td><td>MEDIUM</td><td>Many connections to one remote endpoint</td></tr>
+<tr><td>SEC-004</td><td>HIGH</td><td>Failed logins above threshold (if an auth log is readable)</td></tr>
+<tr><td>SEC-005</td><td>LOW</td><td>Newly observed process command</td></tr>
+<tr><td>SEC-006</td><td>MEDIUM</td><td>New listening service vs baseline</td></tr>
+<tr><td>SEC-007</td><td>MEDIUM</td><td>Interface traffic above threshold</td></tr>
+<tr><td>SEC-008</td><td>HIGH</td><td>Critical service failure (systemd)</td></tr>
+<tr><td>SEC-009</td><td>MEDIUM</td><td>Listener/connection on a watch-listed port (4444, 31337, 3389, …)</td></tr>
+<tr><td>SEC-010</td><td>MEDIUM</td><td>One remote host touching many local listening ports (port scan)</td></tr></table>
+<h1>4. Implementation Details</h1>
+<h2>4.1 Architecture</h2>
+<p>The project is ≈4,500 lines of Bash in four layers. <code>main.sh</code> parses command-line options, loads all modules in a fixed order and runs the menu. It can also be <code>source</code>d by the test-suite (<code>if [[ ${BASH_SOURCE[0]} == "$0" ]]; then main "$@"; fi</code>).</p>
+<table><tr><th>Layer</th><th>Files</th><th>Responsibility</th></tr>
+<tr><td><code>core/</code></td><td>validator, data_processor, initializer, system_collector, event_manager, dependency_checker, cleanup</td><td>Validation, formatting/escaping, settings and paths, <code>/proc</code> collectors, logging, trap-based cleanup</td></tr>
+<tr><td><code>ui/</code></td><td>colors, renderer, components, navigation, dialogs, dashboard_ui</td><td>ANSI frame buffer, widgets, key reading, list/pager/dialogs</td></tr>
+<tr><td><code>modules/</code></td><td>13 feature files</td><td>One screen/feature per file (hardware, process, network, security, alerts, reports …)</td></tr>
+<tr><td><code>storage/</code></td><td>storage_manager, alert_store, baseline_manager, history_manager</td><td>Atomic persistence of alerts, baseline, history; locking and permissions</td></tr></table>
+<h2>4.2 Bash concepts and techniques used</h2>
+<table><tr><th>Concept</th><th>Where / how it is used</th></tr>
+<tr><td>Functions and <code>REPLY</code> return convention</td><td>Hot-path helpers (<code>fmt_bytes, pct_of, trunc</code>) set <code>REPLY</code> instead of echoing, avoiding a subshell per call – keeps the 2 s refresh fast.</td></tr>
+<tr><td>Arrays and associative arrays</td><td><code>P_PID[] P_CPU[] P_CMD[]</code> process tables; <code>UID_NAME[]</code>, <code>IDX_OF[]</code>, baseline sets and watch-port lookups.</td></tr>
+<tr><td>Parameter expansion</td><td><code>${f#/proc/}</code>, <code>${tmp%\)*}</code>, <code>${s//&amp;/"&amp;amp;"}</code>, <code>${arr[@]:st}</code> for parsing and HTML escaping without external tools.</td></tr>
+<tr><td>Regex and conditionals</td><td><code>[[ $x =~ ^[0-9]+$ ]]</code> for validation; <code>case</code> for menus and CLI options.</td></tr>
+<tr><td>Process substitution, here-strings</td><td><code>while read … done &lt; &lt;(df …)</code>; <code>read -r … &lt;&lt;&lt; "$rest"</code>.</td></tr>
+<tr><td>Traps and signals</td><td><code>trap … EXIT INT TERM HUP WINCH</code> restore the terminal and delete temp files; <code>kill -TERM/-KILL</code> in the process manager.</td></tr>
+<tr><td><code>awk</code> text processing</td><td>Decodes little-endian hex IPs/ports of <code>/proc/net/tcp*</code>, aggregates remote hosts and port-scan counters.</td></tr>
+<tr><td>File handling</td><td>Atomic writes (<code>mktemp</code> in same directory + <code>mv</code>), <code>flock</code>, permission 600/700, symlink refusal.</td></tr>
+<tr><td>Terminal control</td><td>Alternate screen, absolute cursor addressing, one <code>printf</code> per frame, Unicode/ASCII and colour fallbacks.</td></tr>
+<tr><td>Validation &amp; error handling</td><td>Every PID, port, IP, number, search string and config key is validated; missing tools degrade gracefully with notes; meaningful exit codes (0 / 1 / 2 / 130 / 143).</td></tr></table>
+<h2>4.3 Key code excerpts</h2>
+<h2>(a) Guaranteed terminal restore – <code>core/cleanup.sh</code></h2><pre>install_traps() {
+    trap sx_cleanup EXIT
+    trap &#x27;sx_cleanup; exit 130&#x27; INT
+    trap &#x27;sx_cleanup; exit 143&#x27; TERM HUP
+    trap &#x27;UI_RESIZED=1&#x27; WINCH
+}</pre><h2>(b) Reading processes directly from /proc – <code>core/system_collector.sh</code></h2><pre>for f in /proc/[0-9]*/stat; do
+    pid=${f#/proc/}; pid=${pid%/stat}
+    { IFS= read -r line &lt; &quot;$f&quot;; } 2&gt;/dev/null || continue   # process may vanish
+    tmp=${line#*\(}; comm=${tmp%\)*}                         # name may contain spaces
+    rest=${line##*\) }
+    read -r state ppid pgrp sess tty tpgid flags minf cminf majf cmajf utime stime \
+            cutime cstime prio nice nthr itr start vsize rss _ &lt;&lt;&lt; &quot;$rest&quot;
+    cpu=$(( (ticks - pt) * 1000000 / (CLK_TCK * dms) ))     # tenths of a percent
+done</pre><h2>(c) Decoding network sockets with awk – <code>core/system_collector.sh</code></h2><pre>function hex2dec(h,   i,n,c) { n = 0; h = tolower(h)
+    for (i = 1; i &lt;= length(h); i++) { c = index(&quot;0123456789abcdef&quot;, substr(h, i, 1)) - 1; n = n * 16 + c }
+    return n }
+function ip4(h) { return hex2dec(substr(h,7,2)) &quot;.&quot; hex2dec(substr(h,5,2)) &quot;.&quot; \
+                         hex2dec(substr(h,3,2)) &quot;.&quot; hex2dec(substr(h,1,2)) }</pre><p>The kernel prints addresses as little-endian hexadecimal (e.g. <code>0100007F:115C</code> = 127.0.0.1:4444); the function reverses the byte order. A portable pure-awk <code>hex2dec</code> is used because <code>mawk</code> lacks <code>strtonum</code>. Sockets are joined to processes through their inode (<code>/proc/*/fd/* → socket:[inode]</code>).</p><h2>(d) Safe process termination – <code>modules/process_manager.sh</code></h2><pre># identity re-check right before the signal
+if ! proc_identity &quot;$pid&quot; || [[ $ID_START != &quot;$exp_start&quot; ]]; then
+    ui_error &quot;The process changed while confirming. Nothing was signalled.&quot;; return 1
+fi</pre><p>The process start-time and name are recorded when the user opens the dialog and compared again immediately before <code>kill</code>, preventing a recycled PID from being killed by mistake. SENTINEL-X itself, its ancestors, PID 1 and kernel threads are protected. SIGTERM is sent first; SIGKILL requires a second confirmation, and system/root processes need the typed word <code>TERM</code>.</p><h2>(e) Alert de-duplication – <code>storage/alert_store.sh</code></h2><p>Every finding has a fingerprint <code>rule:key</code> (for example <code>SEC-001:tcp/4444</code>). If the fingerprint already exists the counter and last-seen time are updated instead of creating a new alert, so repeated scans do not flood the user. Alert state is stored in a 13-field TSV file plus a JSON-lines audit log.</p><h2>4.4 Detection pipeline</h2>
+<p>collectors (<code>/proc</code>) → normalise → compare with baseline / thresholds → rules SEC-001…010 → fingerprint → alert store → Alert Center, dashboard, reports. Rules needing streaks (CPU abuse) require <code>SUSTAINED_SAMPLES</code> consecutive observations; a short ignore-list (<code>SEC_TRANSIENT_RE</code>) stops helper commands such as <code>sleep</code> from generating noise. The monitor is <b>read-only</b>: it never kills processes, changes firewall rules or captures packets by itself.</p>
+<h1 class="pb">5. Screenshots of Actual Execution</h1><p>All figures were captured from the running program (Ubuntu 24.04, Bash 5.2). For the detection screens a Python web server was started on the watch-listed port 4444 and on 127.0.0.1:8088, and a CPU-burning <code>yes</code> process was started, to trigger real alerts.</p><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/menu.png"><figcaption>Figure 1: Main menu (12 modules with live gauges)</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/dashboard.png"><figcaption>Figure 2: Live dashboard – gauges, per-core load, top processes, security summary</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/hardware.png"><figcaption>Figure 3: Hardware &amp; OS specification screen</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/process.png"><figcaption>Figure 4: Process Manager – sorted by CPU (the busy <code>yes</code> process at top)</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/process_detail.png"><figcaption>Figure 5: Process detail view</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/network_menu.png"><figcaption>Figure 6: Network Monitor menu</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/net_listening.png"><figcaption>Figure 7: Listening ports with owning PID/process</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/net_suspicious.png"><figcaption>Figure 8: Suspicious-activity overview: port 4444 flagged WATCH/NEW/EXPOSED in red</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/sec_scan.png"><figcaption>Figure 9: Security Center menu</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/alert_center.png"><figcaption>Figure 10: Alert Center listing SEC-001, SEC-002, SEC-005, SEC-009 alerts</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/alert_detail.png"><figcaption>Figure 11: Alert detail with evidence and recommendation</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/sec_rules.png"><figcaption>Figure 12: Detection rules and thresholds</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/health.png"><figcaption>Figure 13: System Health score with component breakdown</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/history.png"><figcaption>Figure 14: Performance History</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/disk.png"><figcaption>Figure 15: Disk Analyzer</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/logs.png"><figcaption>Figure 16: Log Analyzer (missing sources are reported, not fatal)</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/reports.png"><figcaption>Figure 17: Report Generator</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/html_report.png"><figcaption>Figure 18: Generated HTML report (self-contained, no scripts)</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/admin.png"><figcaption>Figure 19: Administration</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/snapshot.png"><figcaption>Figure 20: Non-interactive <code>--snapshot</code> mode</figcaption></figure><figure><img class="" src="file:///home/claude/SENTINEL-X/docs/screenshots/check.png"><figcaption>Figure 21: <code>--check</code> dependency verification</figcaption></figure><figure><img class="narrow" src="file:///home/claude/SENTINEL-X/docs/screenshots/tests_short.png"><figcaption>Figure 22: Automated tests – all 9 test files pass</figcaption></figure><h1 class="pb">6. Testing</h1>
+<p>Testing combines (1) an automated suite of <b>232 assertions in 9 files</b> (<code>bash tests/run_tests.sh</code>), using sample <code>/proc/net</code> fixtures for deterministic results, and (2) manual interactive and live-demo tests. Environment: Ubuntu 24.04.5, Bash 5.2.21, native Linux (cloud container).</p>
+<h2>6.1 Test cases</h2>
+<table><tr><th style="width:11mm">ID</th><th>Test case</th><th>Expected result</th><th>Actual result</th></tr>
+<tr><td style="white-space:nowrap">T-01</td><td><code>./main.sh --check</code></td><td>All required tools OK, optional tools listed</td><td>All 12 required OK; <code>ss</code>, <code>ip</code> reported as optional/missing with fallback <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-02</td><td><code>./main.sh --bogus</code></td><td>Error and usage, exit 2</td><td>“Unknown option: --bogus” + help, rc=2 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-03</td><td><code>--report nothing</code></td><td>Rejected with list of valid types</td><td>“unknown report type … (use: full hardware …)”, rc=1 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-04</td><td><code>--collect abc</code></td><td>Rejected (not a number)</td><td>“needs a number of seconds between 1 and 86400”, rc=1 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-05</td><td><code>--report disk csv</code></td><td>CSV file created</td><td>“Report written: …sentinel-disk-….csv”, rc=0 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-06</td><td><code>--report full html</code></td><td>Styled HTML report</td><td>File written and rendered correctly (Figure 18) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-07</td><td><code>--snapshot</code></td><td>Dashboard printed once, every line 100 columns wide</td><td>Matches; test_dashboard 21/21 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-08</td><td>Interactive: digit jump 1–12 in main menu</td><td>Opens the matching module</td><td>All modules opened and returned with Q <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-09</td><td>Terminal 60×15 (too small)</td><td>Warning, no crash</td><td>“Terminal too small: 60x15” shown <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-10</td><td>Ctrl+C inside the UI</td><td>Terminal restored, exit 130</td><td>Normal screen/cursor restored, rc=130 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-11</td><td>Start listener on watch-listed port 4444</td><td>SEC-001 and SEC-009 raised</td><td>Both alerts raised (Figures 8, 10) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-12</td><td>CPU-burning process (<code>yes</code>)</td><td>SEC-002 after sustained samples</td><td>SEC-002 “Process using high CPU: yes” (after fixing scaling bug, §9) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-13</td><td>Run scan repeatedly</td><td>No duplicate alerts; counter increases</td><td>Counters x2/x3…, no new rows <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-14</td><td>Stop listener, re-scan</td><td>Alert becomes “gone”, not auto-resolved</td><td>State shown as <i>gone</i> <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-15</td><td>Acknowledge an alert, restart program</td><td>Status ACK persisted</td><td>ACK retained <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-16</td><td>Kill dialog: PID 1, own PID, <code>"123;id"</code></td><td>Refused / rejected</td><td>Protected / invalid (test_process 16/16) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-17</td><td>Fixture: repeated connections, port scan, new service</td><td>SEC-003, SEC-010, SEC-006 raised</td><td>Raised (test_security 27/27) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-18</td><td>Corrupt / missing baseline</td><td>Detected, user told, no crash</td><td>Handled (test_security) <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-19</td><td>IPv4/IPv6 hex decoding</td><td>Correct addresses and ports (0xC350 = 50000)</td><td>test_network 21/21 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-20</td><td>HTML/CSV escaping of <code>&lt;script&gt; &amp; "</code></td><td>Escaped safely</td><td>test_reports 34/34 <span class="ok">PASS</span></td></tr>
+<tr><td style="white-space:nowrap">T-21</td><td>Missing auth log / systemd</td><td>Rule skipped with explanatory note</td><td>“SEC-004 skipped”, “SEC-008 skipped” notes <span class="ok">PASS</span></td></tr></table>
+<h2>6.2 Automated test-suite results</h2>
+<table><tr><th>File</th><th>Passed</th><th>Failed</th><th>File</th><th>Passed</th><th>Failed</th></tr>
+<tr><td>test_validation</td><td>50</td><td>0</td><td>test_security</td><td>27</td><td>0</td></tr>
+<tr><td>test_core</td><td>24</td><td>0</td><td>test_process</td><td>16</td><td>0</td></tr>
+<tr><td>test_storage</td><td>25</td><td>0</td><td>test_dashboard</td><td>21</td><td>0</td></tr>
+<tr><td>test_alerts</td><td>14</td><td>0</td><td>test_reports</td><td>34</td><td>0</td></tr>
+<tr><td>test_network</td><td>21</td><td>0</td><td colspan="3"><b>Total: 232 passed, 0 failed</b></td></tr></table>
+<p><b>Note.</b> Tests were executed on native Ubuntu 24.04. The team should also run <code>bash tests/run_tests.sh</code> on their own WSL machine before the demonstration.</p>
+<h1>7. GitHub Repository</h1>
+<p><b>URL:</b> <a href="https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project">https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project</a></p>
+<p>The repository contains all <code>.sh</code> files, <code>README.md</code> (setup/run instructions, feature descriptions, directory-structure explanation), the sample/config files (<code>config/settings.conf</code>, <code>tests/fixtures/</code>), documentation (<code>docs/</code>), screenshots and the test-suite. Quick start: <code>git clone https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project.git &amp;&amp; cd CSE-210-Bash-Project &amp;&amp; bash install.sh &amp;&amp; ./main.sh</code>.</p>
+<h1>8. Individual Contributions</h1>
+<table><tr><th>Member</th><th>Name / ID</th><th>Specific contribution</th></tr>
+<tr><td>1 – Team Leader</td><td>Kawsar Hoque<br>20255103270</td><td>Overall architecture and module loader (<code>main.sh</code>); <code>core/</code> library (validator, data_processor, initializer, cleanup traps); UI renderer, components and navigation; live dashboard; <code>install.sh</code>/<code>uninstall.sh</code>; GitHub repository, README, integration and final report.</td></tr>
+<tr><td>2</td><td>Sohan Talukder<br>20255103246</td><td>Hardware &amp; OS module; Process Manager (sorting, search, detail view, safe-kill with protected PIDs and identity re-check); Disk Analyzer (usage warnings, large files/folders); <code>test_process.sh</code>.</td></tr>
+<tr><td>3</td><td>Md. Al Amin Rifat<br>20261103249</td><td>Network Monitor and <code>/proc/net</code> awk parser (IPv4/IPv6, socket→PID join); baseline manager; detection rules SEC-001…SEC-010 and watch-list; <code>test_network.sh</code>, <code>test_security.sh</code>.</td></tr>
+<tr><td>4</td><td>Resalat<br>20255103278</td><td>Log Analyzer; Alert Center and alert store (dedupe, ACK/resolve/allow-list); Performance History; System Health score; Report Generator (TXT/CSV/HTML); <code>test_alerts.sh</code>, <code>test_reports.sh</code>.</td></tr></table>
+<p>All members took part in design discussions, testing and documentation review.</p>
+<h1>9. Challenges and Limitations</h1>
+<h2>Challenges faced and how they were solved</h2>
+<table><tr><th>Challenge</th><th>Solution</th></tr>
+<tr><td>Process names containing parentheses/spaces broke parsing of <code>/proc/PID/stat</code> (extglob mis-interpreted <code>*(</code>).</td><td>Escaped the parentheses: <code>${line#*\(}</code>, <code>${tmp%\)*}</code>.</td></tr>
+<tr><td>HTML escaping failed in Bash 5.2 because <code>&amp;</code> in a replacement means “matched text”.</td><td>Quoted the replacement strings; a unit test caught the regression.</td></tr>
+<tr><td>Process CPU% was 100× too small, so SEC-002 never fired for a busy <code>yes</code>.</td><td>Corrected the tick-to-percentage scaling constant and re-ran the live test.</td></tr>
+<tr><td><code>mawk</code> lacks <code>strtonum</code>, so hex addresses could not be decoded on Ubuntu’s default awk.</td><td>Wrote a portable pure-awk <code>hex2dec</code> function.</td></tr>
+<tr><td>Box borders were one column too wide and drifted on resize.</td><td>Computed inner width as <code>UI_W - 3</code>; a test checks every line has equal width.</td></tr>
+<tr><td>A race condition: when a process exited between listing and reading, Bash printed “/proc/N/stat: No such file” into the UI (found when taking final screenshots; intermittent test failure).</td><td>Wrapped the redirection inside a brace group: <code>{ read … &lt; "$f"; } 2&gt;/dev/null</code>, because the shell reports redirection errors before a trailing <code>2&gt;/dev/null</code> takes effect.</td></tr>
+<tr><td>Noise alerts from short helper commands.</td><td>Added an ignore-list and a sustained-sample requirement.</td></tr></table>
+<h2>Limitations</h2>
+<ul><li>On WSL only the Linux side is visible; Windows processes and ports are not monitored.</li>
+<li>Authentication-failure (SEC-004) and failed-service (SEC-008) rules need <code>/var/log/auth.log</code>/journal or systemd, which are often absent on WSL; they are skipped with a clear note.</li>
+<li>Mapping sockets to processes owned by other users requires root privileges.</li>
+<li>Detection is heuristic and baseline-based – it is <b>not an antivirus</b> and a match is not proof of compromise.</li>
+<li>Pure-Bash rendering is slower than compiled tools; refresh interval defaults to 2 seconds.</li></ul>
+<p><b>Future work:</b> notifications, more rules (SUID changes, cron persistence), Windows-host view via WSL interop.</p>
+<h1>10. Conclusion</h1>
+<p>SENTINEL-X meets the objectives of the CSE 210 Bash project: it is a complete, modular, user-friendly monitor written in pure Bash that presents full system specifications and highlights suspicious ports, hosts and processes with explainable rules, an alert life-cycle and exportable reports. The project exercised core Operating-System concepts – processes, <code>/proc</code>, signals, sockets, file systems and permissions – together with solid Bash engineering: functions, arrays, traps, validation, atomic file handling and a 232-assertion automated test-suite that passes. Working as a team taught us version control, interface design between modules and the value of testing against real behaviour; the bugs we found along the way (Section 9) were all reproduced and fixed. We thank our course teacher Sumit Alam Khan for his guidance.</p>
+
+</body></html>

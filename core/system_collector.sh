@@ -37,9 +37,9 @@ collect_cpu() {
 
 collect_load() {
     LOAD1=0.00 LOAD5=0.00 LOAD15=0.00
-    read -r LOAD1 LOAD5 LOAD15 _ < /proc/loadavg 2>/dev/null
+    { read -r LOAD1 LOAD5 LOAD15 _ < /proc/loadavg; } 2>/dev/null
     local up
-    read -r up _ < /proc/uptime 2>/dev/null
+    { read -r up _ < /proc/uptime; } 2>/dev/null
     UP_SEC=${up%.*}; [[ $UP_SEC =~ ^[0-9]+$ ]] || UP_SEC=0
 }
 
@@ -200,7 +200,7 @@ collect_procs() {
 
     for f in /proc/[0-9]*/stat; do
         pid=${f#/proc/}; pid=${pid%/stat}
-        IFS= read -r line < "$f" 2>/dev/null || continue
+        { IFS= read -r line < "$f"; } 2>/dev/null || continue
         tmp=${line#*\(}; comm=${tmp%\)*}
         rest=${line##*\) }
         read -r state ppid pgrp sess tty tpgid flags minf cminf majf cmajf utime stime cutime cstime \
@@ -208,11 +208,11 @@ collect_procs() {
         [[ $ppid =~ ^[0-9]+$ ]] || continue
 
         uid=0
-        while read -r k v _; do [[ $k == Uid: ]] && { uid=$v; break; }; done < "/proc/$pid/status" 2>/dev/null
+        { while read -r k v _; do [[ $k == Uid: ]] && { uid=$v; break; }; done < "/proc/$pid/status"; } 2>/dev/null
         user=${UID_NAME[$uid]:-$uid}
 
         cmd=""
-        mapfile -d '' -t parts < "/proc/$pid/cmdline" 2>/dev/null
+        { mapfile -d '' -t parts < "/proc/$pid/cmdline"; } 2>/dev/null
         cmd="${parts[*]}"
         [[ -n $cmd ]] || cmd="[$comm]"                       # kernel thread
         (( ${#cmd} > 200 )) && cmd="${cmd:0:200}"

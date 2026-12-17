@@ -1,149 +1,283 @@
-# SENTINEL-X
+<div align="center">
 
-### Linux System Intelligence & Security Monitor
+# 🛡️ SENTINEL-X
 
-**CSE 210 - Operating Systems Lab · Bash project** · Version 1.0.0
+### Linux System Intelligence & Security Monitor — written in pure Bash
 
-A keyboard-driven, colour terminal application written in **pure Bash** that shows everything about
-your Linux environment - CPU, RAM, disks, processes, network - and **marks suspicious activity**
-(new listening ports, watch-listed ports, unfamiliar external IPs, port-scan patterns, runaway
-processes, failed logins) as explainable alerts with evidence and recommended next steps.
+**CSE 210 · Operating Systems Lab · Bangladesh University of Business & Technology (BUBT)**
 
-> Sentinel-X is a *visibility and change-detection* tool. It is **not** an antivirus, and an
-> unfamiliar port or IP is reported as "noteworthy", never as "malicious".
+![Bash](https://img.shields.io/badge/Bash-4%2B-4EAA25?logo=gnubash&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL2-blue)
+![Tests](https://img.shields.io/badge/tests-232%20passing-brightgreen)
+![Dependencies](https://img.shields.io/badge/dependencies-none%20(coreutils%20only)-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-yellow)
 
-```
-┌─ SENTINEL-X ▸ Live Dashboard ──────────────────────────────────────────────── ● ONLINE 14:05:11 ─┐
-│ my-pc | Ubuntu 24.04 LTS | kernel 5.15.153-microsoft-standard-WSL2 | up 3h 12m | WSL2 | x86_64   │
-├─ RESOURCES ──────────────────────────────────────────────────────────────────────────────────────┤
-│ CPU  [██████░░░░░░░░░░░░░░░░░░░░░░░░░░░]  34% │ RAM  [████████████░░░░░░░░░░░░░░░░░░░]  61%     │
-│ SWAP [██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   8% │ DISK [████████░░░░░░░░░░░░░░░░░░░░░░░]  42%     │
-```
-*(illustration - take your own screenshots for the report; see docs/DEMO_GUIDE.md)*
+A full-screen, colour terminal application that shows **everything about your machine** (hardware, processes, disks, network, logs) and **flags suspicious activity** (unexpected ports, odd remote IPs, runaway processes) with explainable rules, an alert centre and exportable reports.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+</div>
 
 ---
 
-## 1. Quick start (Windows + WSL Ubuntu)
+## 📑 Table of contents
 
-Full step-by-step guide with troubleshooting: **[docs/RUN_GUIDE.md](docs/RUN_GUIDE.md)**
+1. [Team](#-team)
+2. [Why SENTINEL-X](#-why-sentinel-x)
+3. [Features](#-features)
+4. [Quick start](#-quick-start)
+5. [Usage & keyboard keys](#-usage--keyboard-keys)
+6. [Detection rules](#-detection-rules)
+7. [Screenshots](#-screenshots)
+8. [Architecture](#-architecture)
+9. [Directory structure](#-directory-structure)
+10. [Configuration & sample input files](#-configuration--sample-input-files)
+11. [Bash concepts demonstrated](#-bash-concepts-demonstrated)
+12. [Testing](#-testing)
+13. [Live demo](#-live-demo-trigger-real-alerts)
+14. [Safety & design decisions](#-safety--design-decisions)
+15. [Limitations](#-limitations)
+16. [Individual contributions](#-individual-contributions)
+17. [License](#-license)
 
-```bash
-# in your Ubuntu (WSL) terminal - copy the zip into your Linux home first, e.g. ~/
-unzip SENTINEL-X.zip && cd SENTINEL-X
-bash install.sh          # fixes line endings + permissions, checks tools
-./main.sh                # start the interface
-```
+---
 
-Make the terminal window big (at least 100 x 30 looks best; minimum 76 x 22).
+## 👥 Team
 
-## 2. Features (12 modules)
+| Role | Name | Student ID |
+|------|------|------------|
+| **Team Leader** | **Kawsar Hoque** | 20255103270 |
+| Member | Sohan Talukder | 20255103246 |
+| Member | Md. Al Amin Rifat | 20261103249 |
+| Member | Resalat | 20255103278 |
 
-| # | Module | What you get |
-|---|--------|--------------|
-| 1 | **Dashboard** | live CPU/RAM/swap/disk gauges, per-core load, CPU & network trend graphs, top processes, security status; auto security scan |
-| 2 | **Hardware & OS** | distro, kernel, CPU model/topology/features, RAM/swap, block devices, filesystems, GPU, virtualization, network summary |
-| 3 | **Process Manager** | sort (CPU/MEM/PID/time/name), search, tree view, details (exe, parents, children, sockets), **safe** SIGTERM/SIGKILL |
-| 4 | **Network Monitor** | interfaces, IPs, gateway, DNS, live connection list (TCP/UDP/listening/external), remote-host summary, live traffic graph, filter |
-| 5 | **Security Center** | 10 detection rules, baseline, allowlist, live auto-scanning monitor, suspicious-activity overview |
-| 6 | **Disk Analyzer** | usage with warnings, inode usage, largest folders/files for any directory |
-| 7 | **System Log Analyzer** | journal/syslog/kern/auth/dmesg, severity filters, keyword search, failed services |
-| 8 | **Alert Center** | filter, inspect evidence, acknowledge, resolve, allowlist, purge |
-| 9 | **Performance History** | CPU/RAM/disk/network statistics and trend graphs from recorded CSV |
-| 10 | **System Health** | transparent 0-100 score with per-component reasons |
-| 11 | **Report Generator** | TXT, CSV and a styled **HTML** report (open in your Windows browser) |
-| 12 | **Administration** | edit validated settings, dependency status, rebuild baseline, cleanup preview, app log |
+| | |
+|---|---|
+| **Course** | CSE 210 – Operating Systems Lab |
+| **Program / Intake / Section** | B.Sc. in CSE · Intake 55 · Section 07 |
+| **Submitted to** | Sumit Alam Khan, Lecturer, Dept. of CSE, BUBT |
+| **Repository** | <https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project> |
 
-### Suspicious-activity detection rules
+---
 
-| Rule | Sev. | Detects |
-|------|------|---------|
-| SEC-001 | MEDIUM | new listening port vs. baseline (with owning process and exposure) |
-| SEC-002 | MEDIUM | process above CPU/RAM threshold for N consecutive samples |
-| SEC-003 | MEDIUM | many connections to one remote IP |
-| SEC-004 | HIGH | repeated failed logins (when an auth log is readable) |
-| SEC-005 | LOW | command name not present in the baseline |
-| SEC-006 | LOW | connection to an external IP not in the baseline |
-| SEC-007 | MEDIUM | interface traffic above threshold for N samples |
-| SEC-008 | HIGH | failed systemd service |
-| SEC-009 | MEDIUM | listener/connection on a watch-listed port (4444, 31337, 3389 ...) |
-| SEC-010 | MEDIUM | one remote host touching many of your listening ports (port-scan pattern) |
+## 🎯 Why SENTINEL-X
 
-Every alert stores **evidence**, **recommendation**, first/last seen, occurrence count and is
-**de-duplicated** (a repeated condition updates one alert instead of flooding). Details: `docs/DETECTION_RULES.md`.
+Operating-system information is scattered across `top`, `ps`, `df`, `ss`, `free`, `/proc` and log files. Spotting something *unusual* (a new listening port, a process eating the CPU, a host probing many ports) means running many commands and knowing what "normal" looks like.
 
-## 3. Keys
+SENTINEL-X puts all of it in **one menu-driven interface**, remembers what is normal (a **baseline**), and explains **why** something is flagged. It reads the kernel's `/proc` filesystem directly, so it works on a bare WSL Ubuntu with no extra packages.
 
-`↑/↓` move · `Enter` open · `Esc`/`Q` back · `PgUp/PgDn` page · `/` search · `R` refresh · `H` help ·
-Dashboard: `P` pause, `S` scan, `A` alerts · Processes: `K` terminate, `S` sort, `T` tree ·
-Alerts: `A` ack, `R` resolve, `W` allowlist.
+## ✨ Features
 
-## 4. Command-line options
+| # | Screen | What it gives you |
+|---|--------|-------------------|
+| 1 | **Live Dashboard** | CPU / RAM / swap / disk gauges, per-core bars, trend sparklines, network rate, top processes, security summary |
+| 2 | **Hardware & OS** | Distribution, kernel, CPU model/cores, memory, disks, uptime, environment (native Linux vs WSL) |
+| 3 | **Process Manager** | Sortable/searchable list, per-process details, **safe** terminate (SIGTERM, then separately confirmed SIGKILL) |
+| 4 | **Network Monitor** | Interfaces & routes, TCP/UDP sockets with owning PID, listening ports, remote-host summary, live traffic, filter |
+| 5 | **Security Center** | Scan, live auto-scan monitor, suspicious-activity overview, baseline, allowlist, rule viewer |
+| 6 | **Disk Analyzer** | Per-filesystem usage with >85 % warning, largest files/folders |
+| 7 | **Log Analyzer** | Errors/warnings summary, failed services, auth failures (when readable) |
+| 8 | **Alert Center** | Filter, search, **ACK / Resolve / Whitelist / Unresolve / Purge** alerts, full evidence per alert |
+| 9 | **Performance History** | Charts of CPU/RAM/network over time from a CSV history |
+| 10 | **System Health** | Transparent 0–100 score with per-component breakdown |
+| 11 | **Report Generator** | **TXT, CSV and styled HTML** reports |
+| 12 | **Administration** | View/edit validated settings, dependency check, cleanup |
 
-```
-./main.sh                       interactive UI
-./main.sh --check               dependency check
-./main.sh --snapshot            one-shot plain-text dashboard
-./main.sh --scan                one security scan, printed
-./main.sh --report full html    reports: TYPE = full|hardware|process|network|security|performance|health|disk|logs
-./main.sh --collect 60          record performance history for 60 s
-./main.sh --no-color --ascii    monochrome / no Unicode box drawing
-```
+Plus: Unicode ↔ ASCII fallback, colour ↔ monochrome, terminal-resize handling, clean terminal restore on <kbd>Ctrl+C</kbd>, a non-interactive CLI mode (`--snapshot`, `--scan`, `--report`) and a 232-assertion automated test suite.
 
-## 5. Project structure
+## 🚀 Quick start
 
-```
-SENTINEL-X/
-├── main.sh                 entry point, module loader, main menu, CLI options
-├── install.sh / uninstall.sh
-├── config/settings.conf    default settings (parsed safely, never sourced)
-├── core/                   validator, data_processor, initializer, event_manager,
-│                           dependency_checker, system_collector (/proc readers), cleanup (traps)
-├── ui/                     colors, renderer (frame buffer, boxes, gauges), components,
-│                           navigation (keys, list widget, pager, sub-menus), dialogs, dashboard_ui
-├── modules/                the 12 feature modules (+ security_center front-end)
-├── storage/                storage_manager (atomic writes), alert_store, baseline_manager, history_manager
-├── tests/                  9 test files, fixtures, run_tests.sh, demo.sh
-└── docs/                   architecture, features, detection rules, guides
-```
-Runtime data lives outside the project: `~/.config/sentinel-x`, `~/.local/share/sentinel-x`,
-`~/.cache/sentinel-x`, reports in `~/sentinel-x-reports`.
-
-## 6. Bash concepts demonstrated
-
-Functions & modular `source`-ing · associative and indexed arrays · `[[ ]]`/regex matching ·
-parameter expansion (no forks on hot paths) · `case` · loops · process substitution · here-strings ·
-`printf -v` / `REPLY` return convention · `trap` (INT/TERM/HUP/EXIT/WINCH) · `read -t/-s/-n` raw keyboard
-input · ANSI escape sequences & alternate screen · `awk` for /proc/net hex decoding · `find`/`sort`/`du` pipelines ·
-atomic file writes (`mktemp` + `mv`) · `flock` locking · input validation and error handling everywhere.
-
-## 7. Testing
+**Requirements:** Bash 4+, standard GNU tools (`awk grep sed ps df find sort date uname stat mktemp timeout`). Tested on Ubuntu 24.04 with Bash 5.2. WSL2 Ubuntu is the intended Windows target.
 
 ```bash
-tests/run_tests.sh        # 9 files, ~230 assertions, isolated temp HOME - never touches your data
+# 1. Get the code
+git clone https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project.git
+cd CSE-210-Bash-Project
+
+# 2. One-time setup (fixes Windows line endings, makes scripts executable, checks tools)
+bash install.sh
+
+# 3. Run
+./main.sh
 ```
-Covers validation, collectors, /proc/net parsing (IPv4/IPv6 fixtures), detection rules, deduplication,
-allowlist, storage safety, process-kill safety, dashboard alignment, and TXT/CSV/HTML reports.
-Safe live demo of detection: `docs/DEMO_GUIDE.md`.
 
-## 8. Limitations (honest list)
+> **Windows/WSL tip:** keep the project inside the Linux file system (`~/`), not `/mnt/c/...`. If you see `bad interpreter: /bin/bash^M`, `install.sh` repairs it; or run `sed -i 's/\r$//' $(find . -name '*.sh')`.
 
-* **WSL/VMs:** Sentinel-X sees the *Linux environment only* - not Windows processes, sockets or full hardware. The scope label on screen says so.
-* Process names for sockets are visible only for your own processes unless run as root (we never auto-`sudo`).
-* Authentication logs and systemd may be absent on WSL; those checks are skipped with a note - they are not "all clear".
-* Rule-based alerts can be false positives; they are prompts to investigate.
-* No packet capture, no IP reputation lookups, no automatic blocking or killing (by design).
+Optional: `install.sh` can add a `sentinel-x` command in `~/.local/bin`. Remove everything with `bash uninstall.sh`.
 
-## 9. Team
+More detail: [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) · demo script: [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md)
 
-Edit this table before submission (see `docs/TEAM_AND_GITHUB.md`).
+## ⌨️ Usage & keyboard keys
+
+```text
+./main.sh                       # interactive menu
+./main.sh --help                # all options
+./main.sh --check               # dependency / environment check
+./main.sh --snapshot            # print the dashboard once (no interaction)
+./main.sh --scan                # run one security scan, print findings
+./main.sh --report full html    # write a report (types: full hardware process network security performance health disk logs; formats: txt csv html)
+./main.sh --collect 60          # collect history samples for 60 s
+./main.sh --no-color --ascii    # plain output for old terminals / logs
+```
+
+| Key | Action |
+|-----|--------|
+| ↑ / ↓, PgUp / PgDn, Home / End | Navigate and scroll |
+| Enter | Open / select |
+| 1 – 12 | Jump directly to a main-menu item |
+| Q / Esc | Back / quit |
+| R · P · S · A · H | Refresh · Pause · Scan now · Alerts · Help (context-dependent, shown in the footer) |
+
+## 🔍 Detection rules
+
+Rules are **rule-based and explainable** — every alert shows the evidence that triggered it. Thresholds live in `config/settings.conf`.
+
+| ID | Severity | Condition |
+|----|----------|-----------|
+| SEC-001 | MEDIUM | New listening port not in the baseline |
+| SEC-002 | MEDIUM | Process above CPU/RAM threshold for several consecutive samples |
+| SEC-003 | MEDIUM | Many connections to one remote endpoint |
+| SEC-004 | HIGH | Failed-login count above threshold (only if an auth log is readable) |
+| SEC-005 | LOW | Newly observed process command |
+| SEC-006 | MEDIUM | New listening service vs baseline |
+| SEC-007 | MEDIUM | Interface traffic above threshold |
+| SEC-008 | HIGH | Critical service failure (only with systemd) |
+| SEC-009 | MEDIUM | Listener/connection on a watch-listed port (4444, 31337, 3389 …) |
+| SEC-010 | MEDIUM | One remote host touching many of *our* listening ports (port scan) |
+
+Duplicate observations are **de-duplicated** (counter increments instead of new rows). SENTINEL-X never kills processes, edits firewalls or captures packets on its own. It is a learning/monitoring tool, **not an antivirus**.
+
+## 🖼️ Screenshots
+
+All screenshots are captured from the real running program (Ubuntu 24.04, Bash 5.2) — see [`docs/screenshots/`](docs/screenshots).
+
+| Main menu | Dashboard |
+|---|---|
+| ![menu](docs/screenshots/menu.png) | ![dash](docs/screenshots/dashboard.png) |
+| **Process Manager** | **Process details** |
+| ![proc](docs/screenshots/process.png) | ![procd](docs/screenshots/process_detail.png) |
+| **Listening ports** | **Suspicious activity overview** |
+| ![ports](docs/screenshots/net_listening.png) | ![susp](docs/screenshots/net_suspicious.png) |
+| **Alert Center** | **Alert details** |
+| ![alerts](docs/screenshots/alert_center.png) | ![alertd](docs/screenshots/alert_detail.png) |
+| **System Health** | **HTML report** |
+| ![health](docs/screenshots/health.png) | ![html](docs/screenshots/html_report.png) |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    M[main.sh<br/>entry point · CLI · menu] --> C[core/<br/>validator · data_processor · initializer<br/>system_collector · event_manager · cleanup]
+    M --> U[ui/<br/>renderer · components · navigation · dialogs]
+    M --> X[modules/<br/>hardware · process · network · security<br/>disk · logs · alerts · history · health · reports]
+    X --> S[storage/<br/>alerts · baseline · history · storage_manager]
+    C --> P[(/proc · df · logs)]
+    S --> F[(~/.local/share/sentinel-x)]
+```
+
+* **Layered & modular** — each file has one responsibility; `main.sh` loads them in a fixed order and can be `source`d by tests.
+* **Data flow:** `/proc` → collectors → detection engine (compares against baseline) → alert store → Alert Center / reports.
+* **Fast UI:** one frame buffer, one `printf` per frame, absolute cursor addressing; no flicker.
+
+Full design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DETECTION_RULES.md`](docs/DETECTION_RULES.md), [`docs/DATA_AND_STORAGE.md`](docs/DATA_AND_STORAGE.md).
+
+## 📁 Directory structure
+
+```text
+CSE-210-Bash-Project/
+├── main.sh                  # entry point: CLI parsing, module loader, main menu
+├── install.sh / uninstall.sh# setup (CRLF fix, chmod, dependency check) / removal
+├── README.md  LICENSE  CHANGELOG.md
+├── config/
+│   └── settings.conf        # default thresholds & options (parsed, never sourced)
+├── core/                    # foundation – no UI code
+│   ├── validator.sh         #   input validation (PID, port, IP, ranges, safe search)
+│   ├── data_processor.sh    #   formatting, escaping (JSON/CSV/HTML), sparklines
+│   ├── initializer.sh       #   settings, paths, WSL/native detection
+│   ├── system_collector.sh  #   /proc readers: cpu, mem, disks, net, procs, sockets
+│   ├── event_manager.sh     #   logging & event queue
+│   ├── dependency_checker.sh#   required vs optional tools
+│   └── cleanup.sh           #   traps (INT/TERM/HUP/EXIT/WINCH) & terminal restore
+├── ui/                      # terminal rendering
+│   ├── colors.sh  renderer.sh  components.sh  navigation.sh  dialogs.sh  dashboard_ui.sh
+├── modules/                 # one file per feature screen
+│   ├── hardware.sh  process_manager.sh  network_monitor.sh  security_analyzer.sh
+│   ├── security_center.sh  log_analyzer.sh  disk_analyzer.sh  alert_manager.sh
+│   ├── performance_history.sh  health_analyzer.sh  report_generator.sh
+│   └── administration.sh  dashboard.sh
+├── storage/                 # persistence (atomic writes, 600/700 permissions, flock)
+│   └── storage_manager.sh  alert_store.sh  baseline_manager.sh  history_manager.sh
+├── tests/                   # automated test-suite + sample input data
+│   ├── run_tests.sh  lib.sh  test_*.sh  demo.sh
+│   └── fixtures/            #   sample /proc/net files & PID map used as test input
+└── docs/                    # design docs, run guide, demo guide, screenshots
+    └── screenshots/         #   real program screenshots + sample HTML report
+```
+
+## ⚙️ Configuration & sample input files
+
+* Submission documents: [`docs/submission/`](docs/submission) (proposal + report PDFs).
+* [`config/settings.conf`](config/settings.conf) — refresh intervals, CPU/RAM/disk thresholds, detection thresholds, watch-listed ports, retention. Copied to `~/.config/sentinel-x/settings.conf` on first run. Invalid values are rejected and defaults kept.
+* [`tests/fixtures/`](tests/fixtures) — sample `/proc/net/{tcp,tcp6,udp,udp6,dev,route}` and a PID map used as **sample input** to test the parsers and detection rules deterministically (`SX_PROC_NET`, `SX_PIDMAP_FILE` environment overrides).
+
+Runtime data (alerts, baseline, history, reports) is stored under `~/.local/share/sentinel-x/` and `~/sentinel-x-reports/`.
+
+## 🧠 Bash concepts demonstrated
+
+Functions & return-via-`REPLY` (no subshells on hot paths) · indexed and **associative arrays** · `[[ ]]` tests and regex matching · parameter expansion (`${var#*}`, `${var//a/b}`, `${arr[@]:n}`) · `printf -v` · process substitution & here-strings · `mapfile`/`read -r` with `IFS` · `case`/`select`-style menus · **`trap`** handlers · `flock` locking · atomic file writes (`mktemp` + `mv`) · `awk` for binary/hex decoding of `/proc/net/tcp` · `extglob` · `set`-safe error handling and input validation · here-docs · exit codes · sourcing/modular design.
+
+## 🧪 Testing
+
+```bash
+bash tests/run_tests.sh        # 232 assertions in 9 files
+```
+
+| Test file | Assertions | Covers |
+|-----------|-----------:|--------|
+| test_validation | 50 | PID/port/IP/range/search validation |
+| test_core | 24 | formatting, collectors |
+| test_storage | 25 | atomic writes, permissions, config parsing |
+| test_alerts | 14 | dedupe, ACK/resolve, persistence |
+| test_network | 21 | `/proc/net` hex decoding (IPv4/IPv6) |
+| test_security | 27 | rules SEC-001…010, allowlist, baseline |
+| test_process | 16 | safe-kill checks, protected PIDs |
+| test_dashboard | 21 | rendering, aligned borders |
+| test_reports | 34 | TXT/CSV/HTML output, escaping |
+
+## 🎬 Live demo (trigger real alerts)
+
+```bash
+./main.sh                       # accept the baseline dialog on first run
+# in a second terminal:
+python3 -m http.server 4444 --bind 0.0.0.0 &    # watch-listed port  → SEC-001 + SEC-009
+yes > /dev/null &                                # CPU hog            → SEC-002
+# back in SENTINEL-X: 5 → 1 (scan) → 4 (Alert Center)
+kill %1 %2                                       # clean up
+```
+
+## 🔒 Safety & design decisions
+
+* **No `sudo`, no auto-remediation.** Read-only monitoring; the only action is an explicitly confirmed `kill` on a process you own.
+* Protected targets (SENTINEL-X itself, its parents, PID 1, kernel threads); process identity (start time + name) re-checked immediately before signalling.
+* Config is **parsed, not sourced**, with a whitelist of validated keys. Files are written atomically with `600/700` permissions; symlinks refused.
+* Every missing source (no `ss`, no `ip`, no systemd, no auth log) degrades gracefully with an explanatory note.
+
+## ⚠️ Limitations
+
+* On WSL, only the Linux side is visible — Windows processes/ports are not monitored.
+* Auth-failure and service rules need `/var/log/auth.log` or systemd, often absent on WSL (the program says so instead of failing).
+* Process-to-socket mapping for other users' processes needs root.
+* Detection is heuristic and baseline-based; a match is a prompt to investigate, not proof of compromise.
+
+## 🤝 Individual contributions
 
 | Member | Name / ID | Contribution |
 |--------|-----------|--------------|
-| 1 (Lead) | | core, UI, dashboard |
-| 2 | | hardware, process manager, disk analyzer |
-| 3 | | network monitor, baseline, detection rules |
-| 4 | | logs, alert center, history, reports |
+| 1 (Leader) | Kawsar Hoque — 20255103270 | Architecture, `main.sh`, `core/`, `ui/` renderer, dashboard, integration, installer, GitHub management |
+| 2 | Sohan Talukder — 20255103246 | Hardware & OS module, Process Manager (incl. safe-kill), Disk Analyzer |
+| 3 | Md. Al Amin Rifat — 20261103249 | Network Monitor, `/proc/net` parser, baseline, detection rules SEC-001…010 |
+| 4 | Resalat — 20255103278 | Log Analyzer, Alert Center, Performance History, Health score, Report Generator, tests |
 
-GitHub repository: `<add your URL here>`
+## 📄 License
 
-License: MIT
+[MIT](LICENSE) © 2026 Kawsar Hoque, Sohan Talukder, Md. Al Amin Rifat, Resalat — BUBT CSE 210.

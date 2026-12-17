@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL-X report - vm</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mut:#8b949e;--acc:#39c5cf;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--fg:#1f2328;--mut:#656d76;--acc:#0969da;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+header h1{margin:0;font-size:26px;letter-spacing:.08em}header h1 span{color:var(--acc)}
+header p{margin:4px 0 0;color:var(--mut)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.big{font-size:30px;font-weight:700}.sub{color:var(--mut);font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%}
+section{margin-top:26px}section h2{font-size:16px;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+tr:last-child td{border-bottom:0}.scroll{overflow-x:auto}
+.b{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
+.CRITICAL{background:#a40e26}.HIGH{background:var(--bad)}.MEDIUM{background:var(--warn)}.LOW{background:#2f81f7}.INFO{background:var(--mut)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px}.note{color:var(--mut);font-size:12px;margin-top:8px}
+</style></head><body><div class="wrap">
+<header><h1>SENTINEL<span>-X</span></h1>
+<p>Linux System Intelligence &amp; Security Monitor &mdash; report generated 2026-12-18T01:13:17+06:00</p>
+<p>vm &middot; Ubuntu 24.04.5 LTS &middot; kernel 6.18.44-fc-v2771 &middot; Linux system (Native Linux)</p></header>
+<div class="grid">
+<div class="card"><h2>Health score</h2><div class="big" style="color:var(--warn)">70<span class="sub"> / 100 &middot; Fair</span></div><div class="bar"><i style="width:70%;background:var(--warn)"></i></div></div>
+<div class="card"><h2>CPU</h2><div class="big" style="color:var(--ok)">51%</div><div class="sub">2 logical CPUs, load 1.35</div><div class="bar"><i style="width:51%;background:var(--ok)"></i></div></div>
+<div class="card"><h2>RAM</h2><div class="big" style="color:var(--ok)">4%</div><div class="sub">401.0 MiB of 7.8 GiB</div><div class="bar"><i style="width:4%;background:var(--ok)"></i></div></div>
+<div class="card"><h2>Disk</h2><div class="big" style="color:var(--ok)">17%</div><div class="sub">mounted on /</div><div class="bar"><i style="width:17%;background:var(--ok)"></i></div></div>
+<div class="card"><h2>Swap</h2><div class="big" style="color:var(--ok)">0%</div><div class="sub">0% of swap</div><div class="bar"><i style="width:0%;background:var(--ok)"></i></div></div>
+</div>
+<section><h2>Health score breakdown</h2><div class="scroll"><table><tr><th>Component</th><th>Score</th><th>Detail</th></tr>
+<tr><td>CPU</td><td>19.8 / 20</td><td>52% busy (warning at 85%)</td></tr>
+<tr><td>RAM</td><td>25.0 / 25</td><td>4% used (warning at 90%)</td></tr>
+<tr><td>Storage</td><td>4.8 / 20</td><td>fullest filesystem /opt/claude-code at 93% (warning at 85%)</td></tr>
+<tr><td>Swap</td><td>10.0 / 10</td><td>no swap configured (not penalised)</td></tr>
+<tr><td>Services</td><td>n/a</td><td>systemd not available - excluded from score</td></tr>
+<tr><td>Security</td><td>0.0 / 10</td><td>10 unresolved alert(s) -&gt; penalty 10/10</td></tr>
+</table></div><p class="note">Project-defined indicator, not a certified rating.</p></section>
+<section><h2>Security alerts &mdash; 10 unresolved</h2><div class="scroll"><table><tr><th>ID</th><th>Severity</th><th>Rule</th><th>Description</th><th>Evidence</th><th>Status</th><th>Last seen</th></tr>
+<tr><td>SX-000001</td><td><span class="b LOW">LOW</span></td><td>SEC-005</td><td>New process command observed: tmux:_server</td><td><code>pid=2662 | command=tmux new-session -d -s sx -x 110 -y 32 HOME=/tmp/claude-0/-home-claude/1590b781-e0a2-5569-8672-e5952 | user=root | first_seen=01:10:18</code></td><td>ACK</td><td>2026-12-18 01:10:18</td></tr>
+<tr><td>SX-000002</td><td><span class="b LOW">LOW</span></td><td>SEC-005</td><td>New process command observed: sleep</td><td><code>pid=1428 | command=sleep 3 | user=root | first_seen=01:23:59</code></td><td>NEW</td><td>2026-12-17 01:23:59</td></tr>
+<tr><td>SX-000003</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-001</td><td>New listening port observed: tcp/4444</td><td><code>protocol=tcp | local_address=0.0.0.0 | local_port=4444 | process=python3 | pid=2653 | exposure=all interfaces (reachable from the network)</code></td><td>NEW</td><td>2026-12-18 01:10:17</td></tr>
+<tr><td>SX-000004</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-009</td><td>Listener on watch-listed port tcp/4444</td><td><code>protocol=tcp | local_port=4444 | local_address=0.0.0.0 | process=python3 | pid=2653 | exposure=all interfaces (reachable from the network)</code></td><td>NEW</td><td>2026-12-18 01:10:17</td></tr>
+<tr><td>SX-000005</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-001</td><td>New listening port observed: tcp/8088</td><td><code>protocol=tcp | local_address=127.0.0.1 | local_port=8088 | process=python3 | pid=2651 | exposure=loopback only (this machine)</code></td><td>NEW</td><td>2026-12-18 01:10:18</td></tr>
+<tr><td>SX-000006</td><td><span class="b LOW">LOW</span></td><td>SEC-005</td><td>New process command observed: python3</td><td><code>pid=2651 | command=python3 -m http.server 8088 --bind 127.0.0.1 | user=root | first_seen=01:10:18</code></td><td>NEW</td><td>2026-12-18 01:10:18</td></tr>
+<tr><td>SX-000007</td><td><span class="b LOW">LOW</span></td><td>SEC-005</td><td>New process command observed: yes</td><td><code>pid=2657 | command=yes | user=root | first_seen=01:10:18</code></td><td>NEW</td><td>2026-12-18 01:10:18</td></tr>
+<tr><td>SX-000008</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-002</td><td>Process using high CPU: yes</td><td><code>pid=2657 | command=yes | user=root | cpu=98% | threshold=80% | samples=4</code></td><td>NEW</td><td>2026-12-18 01:10:17</td></tr>
+<tr><td>SX-000009</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-001</td><td>New listening port observed: tcp/40511</td><td><code>protocol=tcp | local_address=127.0.0.1 | local_port=40511 | process=claude | pid=421 | exposure=loopback only (this machine)</code></td><td>NEW</td><td>2026-12-18 01:10:18</td></tr>
+<tr><td>SX-000010</td><td><span class="b MEDIUM">MEDIUM</span></td><td>SEC-001</td><td>New listening port observed: tcp/42147</td><td><code>protocol=tcp | local_address=127.0.0.1 | local_port=42147 | process=environment-man | pid=415 | exposure=loopback only (this machine)</code></td><td>NEW</td><td>2026-12-18 01:10:18</td></tr>
+</table></div><p class="note">Alerts are prompts to investigate; an unfamiliar port or IP is not proof of malicious activity.</p></section>
+<section><h2>Listening ports</h2><div class="scroll"><table><tr><th>Proto</th><th>Port</th><th>Address</th><th>PID</th><th>Process</th><th>Flags</th></tr>
+<tr><td>tcp</td><td>2024</td><td>0.0.0.0</td><td>-</td><td>-</td><td>EXPOSED</td></tr>
+<tr><td>tcp</td><td>4444</td><td>0.0.0.0</td><td>2653</td><td>python3</td><td>WATCH NEW EXPOSED</td></tr>
+<tr><td>tcp</td><td>8088</td><td>127.0.0.1</td><td>2651</td><td>python3</td><td>NEW</td></tr>
+<tr><td>tcp</td><td>40511</td><td>127.0.0.1</td><td>421</td><td>claude</td><td>NEW</td></tr>
+<tr><td>tcp</td><td>42147</td><td>127.0.0.1</td><td>415</td><td>environment-man</td><td>NEW</td></tr>
+</table></div></section>
+<section><h2>Remote hosts</h2><div class="scroll"><table><tr><th>Remote IP</th><th>Connections</th><th>Scope</th><th>Process</th><th>Ports</th></tr>
+<tr><td>160.79.104.10</td><td>16</td><td>external</td><td>claude</td><td>443</td></tr>
+</table></div></section>
+<section><h2>Top processes by CPU</h2><div class="scroll"><table><tr><th>PID</th><th>User</th><th>CPU %</th><th>Mem %</th><th>RSS</th><th>Command</th></tr>
+<tr><td>2657</td><td>root</td><td>99.0</td><td>0.0</td><td>1.5 MiB</td><td><code>yes</code></td></tr>
+<tr><td>15130</td><td>root</td><td>5.6</td><td>0.0</td><td>7.8 MiB</td><td><code>bash ./main.sh --report full html</code></td></tr>
+<tr><td>1</td><td>root</td><td>0.0</td><td>0.1</td><td>10.1 MiB</td><td><code>/process_api --firecracker-init --addr 0.0.0.0:2024 --max-ws-buffer-size 32768 --block-loc</code></td></tr>
+<tr><td>10</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[kworker/0:0H-events_highpri]</code></td></tr>
+<tr><td>16</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[rcu_exp_par_gp_kthread_worker/0]</code></td></tr>
+<tr><td>17</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[rcu_exp_gp_kthread_worker]</code></td></tr>
+<tr><td>18</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[migration/0]</code></td></tr>
+<tr><td>19</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[kworker/R-vmap_drain]</code></td></tr>
+<tr><td>2</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[kthreadd]</code></td></tr>
+<tr><td>20</td><td>root</td><td>0.0</td><td>0.0</td><td>0 B</td><td><code>[kworker/R-vmap_drain_helpers]</code></td></tr>
+</table></div></section>
+<section><h2>Filesystems</h2><div class="scroll"><table><tr><th>Filesystem</th><th>Type</th><th>Size</th><th>Used</th><th>Use</th><th>Mount</th></tr>
+<tr><td>/dev/vda</td><td>ext4</td><td>251.9 GiB</td><td>12.1 GiB</td><td><b style="color:var(--ok)">17%</b></td><td>/</td></tr>
+<tr><td>/dev/vdc</td><td>ext4</td><td>335.3 MiB</td><td>304.7 MiB</td><td><b style="color:var(--bad)">93%</b></td><td>/opt/claude-code</td></tr>
+<tr><td>/dev/vdd</td><td>ext4</td><td>49.5 MiB</td><td>32.8 MiB</td><td><b style="color:var(--ok)">68%</b></td><td>/opt/env-runner</td></tr>
+<tr><td>rclone-filestore:cse_01RpnxYiSQ5uFziY7tfZAE6L:/mnt/attach/outputs</td><td>fuse.rclone</td><td>1.0 PiB</td><td>0 B</td><td><b style="color:var(--ok)">0%</b></td><td>/mnt/attach/outputs</td></tr>
+</table></div></section>
+<p class="note">Generated by SENTINEL-X, a Bash monitoring toolkit. Read-only observation; see docs for limitations (WSL/virtualised environments show the Linux guest only).</p></div></body></html>
