@@ -1,0 +1,8 @@
+# runtime data must never be committed (may contain IPs, process names, logs)
+*.log
+*.jsonl
+sentinel-x-reports/
+*.bak.*
+.tmp.*
+tmp/
+.DS_Store
